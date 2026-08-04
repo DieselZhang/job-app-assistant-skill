@@ -1,0 +1,8 @@
+{
+  "name": "job-app-assistant",
+  "version": "0.1.0",
+  "description": "岗位匹配与打招呼话生成助手：输入岗位链接 + 候选人简历，自动匹配并生成可直接发送的打招呼话",
+  "author": "DieselZhang",
+  "repository": "https://github.com/DieselZhang/job-app-assistant-skill",
+  "license": "MIT"
+}
