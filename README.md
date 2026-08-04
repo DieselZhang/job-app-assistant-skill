@@ -42,13 +42,58 @@ cp -R skills/job-greeting-guided ~/.claude/skills/
 用 job-greeting-guided 生成打招呼话
 ```
 
-## 岗位读取说明（BOSS 直聘等反爬站点）
+## 依赖安装与浏览器配置（绕过反爬的关键）
 
-1. 优先使用已配置的浏览器 MCP（如 `graph-memory/browser-mcp` 或 playwright MCP）抓取岗位页
-2. 若未配置浏览器 MCP，会提示你手动打开链接并粘贴岗位文字
-3. 遇到登录墙 / IP 风控时：
-   - 切换到浏览器可见模式，扫码登录一次后自动读取
-   - 或直接粘贴岗位描述文字（走 `job-greeting-guided` 逻辑）
+岗位抓取依赖浏览器自动化。BOSS 直聘等站点有登录墙 + IP 风控，仅用 curl/无头请求会被拦，**必须配置浏览器 MCP**。推荐安装 **graph-memory/browser-mcp**（带 stealth 反爬伪装），或官方 **playwright MCP**。
+
+### 前置依赖
+
+- Node.js ≥ 18
+- Playwright Chromium（二选一安装，浏览器二进制约 150MB）：
+
+```bash
+npx playwright@latest install chromium
+```
+
+### 方案 A：graph-memory/browser-mcp（推荐）
+
+HTTP 常驻服务，支持 stealth 伪装、持久化登录态、可见模式手动处理验证码。
+
+```bash
+# 1. 启动常驻服务（后台）
+mkdir -p ~/.bmcp_profiles
+nohup npx -y @graphmemory/browser-mcp -p 7777 --profile-dir ~/.bmcp_profiles --stealth > /tmp/bmcp.log 2>&1 &
+echo $! > /tmp/bmcp_server.pid
+
+# 2. 注册到 Claude Code
+claude mcp add browser --transport http -- http://127.0.0.1:7777/mcp
+# 注册后需重启 Claude Code（或运行 /mcp 重连）才生效
+```
+
+> ⚠️ 端口冲突：`7777` 是默认端口。若本机 7777 已被占用（如代理软件），改用其他端口（如 `7788`），并同步修改 `claude mcp add` 的 URL。
+
+**遇到登录墙 / 验证码时切换到可见模式扫码登录**（登录态会保存在 profile，之后自动复用）：
+
+```bash
+kill $(cat /tmp/bmcp_server.pid) 2>/dev/null
+nohup npx -y @graphmemory/browser-mcp -p 7777 --profile-dir ~/.bmcp_profiles --stealth --no-headless > /tmp/bmcp.log 2>&1 &
+echo $! > /tmp/bmcp_server.pid
+```
+
+### 方案 B：官方 playwright MCP
+
+```bash
+claude mcp add playwright -- npx -y @playwright/mcp --browser chrome
+```
+
+### 没有浏览器 MCP 时
+
+skill 会自动提示你手动打开岗位链接并粘贴岗位文字（走 `job-greeting-guided` 逻辑），仍可正常生成打招呼话。
+
+### 反爬要点（BOSS 直聘实测）
+
+- 风控是 **IP 级别**：同一 IP 短时间反复抓取会触发"安全验证"，遇到时**优先让用户粘贴文字**，不要反复重试
+- 无头模式访问岗位详情常被重定向到登录页：优先用可见模式扫码登录一次
 
 ## 打招呼话生成规范
 
