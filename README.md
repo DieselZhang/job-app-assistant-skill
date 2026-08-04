@@ -1,6 +1,6 @@
 # job-app-assistant-skill
 
-Claude Code 求职助手，四个能力：
+**Agent 求职助手**（兼容 Claude Code / Codex / Gemini CLI 等，SKILL.md 格式通用），四个能力：
 - **打招呼话**：岗位链接 + 简历 → 生成 **3 个版本**（复杂/中度/简单）可直接发送的打招呼话，并记住你的偏好
 - **简历定制**：完整版简历 + 目标岗位 JD → 输出针对该岗位的定制简历（单岗位 / 普遍 / 关键字检索模式）
 - **岗位搜索**：搜索关键词岗位（如 FDE），抽取岗位列表并总结通用岗位要求
@@ -8,23 +8,36 @@ Claude Code 求职助手，四个能力：
 
 ## Quickstart
 
-```bash
-# 1. 安装
-/plugin marketplace add DieselZhang/job-app-assistant-skill
+**Claude Code 安装**：
 
-# 2. 使用
-# 读取这个岗位 https://www.zhipin.com/job_detail/xxx.html 结合 @简历.pdf 生成打招呼话
+```bash
+/plugin marketplace add DieselZhang/job-app-assistant-skill
+# 使用：读取这个岗位 https://www.zhipin.com/job_detail/xxx.html 结合 @简历.pdf 生成打招呼话
 ```
 
-**浏览器依赖**（BOSS 直聘等反爬站点必需）：
+**Codex 安装**（Codex 原生支持 Agent Skills，格式与本仓库 SKILL.md 完全一致）：
+
+```bash
+# 复制到个人级 skill 目录（全局可用）
+mkdir -p ~/.agents/skills && cp -r skills/* ~/.agents/skills/
+# 或复制到项目级 .agents/skills/（仅该项目）
+mkdir -p .agents/skills && cp -r skills/* .agents/skills/
+# Codex 自动发现 ~/.agents/skills、$CWD/.agents/skills、/etc/codex/skills 下的 skill
+```
+
+> 也可用 `$skill-installer` 安装；或用 AGENTS.md 直接引用技能内容。
+
+**浏览器依赖**（BOSS 直聘等反爬站点必需，MCP 标准、跨平台通用）：
 
 ```bash
 npx playwright@latest install chromium
 nohup npx -y @graphmemory/browser-mcp -p 7777 --profile-dir ~/.bmcp_profiles --stealth > /tmp/bmcp.log 2>&1 &
+# Claude Code:
 claude mcp add browser --transport http -- http://127.0.0.1:7777/mcp
+# Codex: 在 ~/.codex/config.toml 注册同一 browser MCP server 即可
 ```
 
-> 添加 MCP 后需重启 Claude Code 生效。遇登录墙时用 `--no-headless` 可见模式扫码登录一次即可。
+> 添加 MCP 后需重启对应 agent 生效。遇登录墙时用 `--no-headless` 可见模式扫码登录一次即可。
 
 ## 反爬兜底：截图 + 文字识别（OCR）
 
