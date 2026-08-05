@@ -38,8 +38,8 @@ description: >-
 - **文本**：直接使用
 - **链接**：复用 `job-greeting` 的浏览器抓取经验——
   - browser-mcp（graph-memory）优先，`browser_open` + `browser_snapshot`（显式传 `tab_id`）
-  - 快照必须包含"职位描述/任职要求/岗位职责"，未确认前不要继续（判定标准与 `job-greeting` 相同）
-  - 遇登录墙/验证码：可见模式扫码登录，或让用户粘贴 JD 文字
+  - 快照必须包含"职位描述/任职要求/岗位职责"，未确认前不要继续（判定标准见 `../job-greeting/references/anti-scraping.md` 的**成功抓取判定表**）
+  - 反爬 / 登录墙 / OCR 兜底：统一见 `../job-greeting/references/anti-scraping.md`
 - **关键字检索模式**：调用 `job-search` skill——
   - 用浏览器搜索关键词岗位，获取 5-10 个岗位列表 + 通用岗位要求总结
   - 严格遵循 `job-search` 的反爬注意事项（headful + 已登录 profile、**低频操作**、模拟人类节奏）
