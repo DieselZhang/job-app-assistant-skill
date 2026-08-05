@@ -30,6 +30,7 @@ description: >-
 
 **方式 A：岗位 URL（自动抓取）**
 
+- ⚠️ **先过强制确认门**（见 `references/anti-scraping.md` 的【强制确认门】）：执行前必须向用户呈现账号风险并获**显式同意**，默认推荐用户手动粘贴（**方式 B**）
 - 用浏览器 MCP 打开（推荐 `graph-memory/browser-mcp`，其次 playwright MCP）：`browser_open` → 检查 Title / URL → 等待 SPA 加载（5-10 秒）→ `browser_snapshot`（**必须显式传 `tab_id`**）
 - 快照中提取：岗位名、薪资、城市、经验/学历要求、任职要求、加分项、公司、对接人姓名
 - 反爬 / 登录墙处理 + **成功抓取判定表** + 截图 / OCR 兜底：统一见 [`references/anti-scraping.md`](references/anti-scraping.md)

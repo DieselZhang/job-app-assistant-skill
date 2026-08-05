@@ -25,6 +25,7 @@ description: >-
 
 ### 步骤 2：浏览器搜索
 
+- ⚠️ **先过强制确认门**（见 `../job-greeting/references/anti-scraping.md` 的【强制确认门】）：执行前必须向用户呈现账号风险并获**显式同意**，默认推荐用户手动搜索 / 粘贴
 - 使用已配置的浏览器，**优先可见模式（headful）+ 已登录 profile 复用登录态**
 - 打开搜索页：`https://www.zhipin.com/web/geek/jobs?query={关键词}&city={城市码}`
 - 等待 SPA 加载完成（5-10 秒，轮询直到页面含岗位列表）

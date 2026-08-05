@@ -37,6 +37,7 @@ description: >-
 
 - **文本**：直接使用
 - **链接**：复用 `job-greeting` 的浏览器抓取经验——
+  - ⚠️ **先过强制确认门**（见 `../job-greeting/references/anti-scraping.md` 的【强制确认门】）：执行前必须获用户**显式同意**，默认推荐用户粘贴 JD 文本
   - browser-mcp（graph-memory）优先，`browser_open` + `browser_snapshot`（显式传 `tab_id`）
   - 快照必须包含"职位描述/任职要求/岗位职责"，未确认前不要继续（判定标准见 `../job-greeting/references/anti-scraping.md` 的**成功抓取判定表**）
   - 反爬 / 登录墙 / OCR 兜底：统一见 `../job-greeting/references/anti-scraping.md`
