@@ -33,6 +33,7 @@ description: >-
 - 用浏览器 MCP 打开（推荐 `graph-memory/browser-mcp`，其次 playwright MCP）：`browser_open` → 检查 Title / URL → 等待 SPA 加载（5-10 秒）→ `browser_snapshot`（**必须显式传 `tab_id`**）
 - 快照中提取：岗位名、薪资、城市、经验/学历要求、任职要求、加分项、公司、对接人姓名
 - 反爬 / 登录墙处理 + **成功抓取判定表** + 截图 / OCR 兜底：统一见 [`references/anti-scraping.md`](references/anti-scraping.md)
+- ⚠️ **账号风险**：自动抓取可能触发平台风控，导致账号受限 / 封禁；务必先读共享文件的【账号风险警示】，能手动粘贴就**优先方式 B**
 - 若抓取持续失败（验证码、登录墙、页面空白）→ **改用方式 B**，引导用户粘贴岗位文本
 
 **方式 B：岗位文本（手动粘贴）**
