@@ -1,6 +1,6 @@
-# 打招呼话生成规则（job-greeting / job-greeting-guided 共享）
+# 打招呼话生成规则（job-greeting 共享）
 
-本文件定义打招呼话的生成规范，由 `job-greeting`（自动抓岗位）和 `job-greeting-guided`（手动粘贴岗位文字）两个 skill 共同引用。**修改规则只需改本文件，两处自动生效。**
+本文件定义打招呼话的生成规范，由 `job-greeting`（URL 自动抓取 + 文本手动粘贴）引用。**修改规则只需改本文件，一处自动生效。**
 
 ## 三个版本定位
 
