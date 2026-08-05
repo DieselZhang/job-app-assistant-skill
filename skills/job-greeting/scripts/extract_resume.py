@@ -6,8 +6,12 @@
 
 PDF 提取优先级: PyMuPDF(fitz) → pdftotext(poppler) → pypdf
 """
+import logging
 import os
+import subprocess
 import sys
+
+logging.basicConfig(level=logging.WARNING, format="[extract_resume] %(levelname)s: %(message)s")
 
 
 def extract_pdf(path: str) -> str:
@@ -21,19 +25,23 @@ def extract_pdf(path: str) -> str:
         text = "\n".join(page.get_text() for page in doc)
         doc.close()
     except ImportError:
-        pass
+        logging.warning("PyMuPDF 未安装，跳过 (pip install pymupdf)")
+    except Exception as e:  # noqa: BLE001 - 任何失败都回退到下一阶段
+        logging.warning("PyMuPDF 提取失败: %s", e)
     if text:
         return text
 
     # 2) pdftotext (poppler-utils)
     try:
-        import subprocess
-
-        r = subprocess.run(["pdftotext", path, "-"], capture_output=True, text=True)
+        r = subprocess.run(
+            ["pdftotext", path, "-"], capture_output=True, text=True, check=False
+        )
         if r.returncode == 0 and r.stdout:
             return r.stdout
-    except Exception:
-        pass
+        if r.returncode != 0:
+            logging.warning("pdftotext 返回非零码 %s: %s", r.returncode, r.stderr.strip())
+    except Exception as e:  # noqa: BLE001
+        logging.warning("pdftotext 执行失败: %s", e)
 
     # 3) pypdf
     try:
@@ -42,7 +50,9 @@ def extract_pdf(path: str) -> str:
         reader = PdfReader(path)
         text = "\n".join((p.extract_text() or "") for p in reader.pages)
     except ImportError:
-        pass
+        logging.warning("pypdf 未安装，跳过 (pip install pypdf)")
+    except Exception as e:  # noqa: BLE001
+        logging.warning("pypdf 提取失败: %s", e)
 
     return text
 

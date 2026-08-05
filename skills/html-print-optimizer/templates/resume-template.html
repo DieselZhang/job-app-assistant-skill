@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>{{NAME}} - {{TARGET_POSITION}}简历</title>
+<!-- 安全：填充时对 {{NAME}}/{{TARGET_POSITION}} 等文本做 HTML 实体转义 -->
 <style>
   /* ══ 打印页设置：A4 + 页码 ══ */
   @page {
@@ -214,7 +215,9 @@
   <div class="header-right">
     <div>{{PHONE}}</div>
     <div>{{EMAIL}}</div>
-    <div>{{GENDER}} · {{BIRTH}} · {{POLITICAL}} · {{EDUCATION}}</div>
+    <!-- 敏感字段（性别/出生/政治面貌）默认省略；仅用户明确要求时才填入 {{DEMOGRAPHICS}} -->
+    {{DEMOGRAPHICS_OR_EMPTY}}
+    <div>{{EDUCATION}}</div>
   </div>
 </div>
 

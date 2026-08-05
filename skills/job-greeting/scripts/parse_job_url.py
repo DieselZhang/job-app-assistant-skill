@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlparse
 PLATFORMS = {
     "zhipin.com": {"name": "BOSS直聘", "pattern": r"job_detail/([0-9a-zA-Z-]+)\.html"},
     "lagou.com": {"name": "拉勾", "pattern": r"jobs/(\d+)\.html"},
-    "liepin.com": {"name": "猎聘", "pattern": r"job/\d+/"},
+    "liepin.com": {"name": "猎聘", "pattern": r"job/(\d+)/"},
     "51job.com": {"name": "前程无忧", "pattern": None},
     "zhaopin.com": {"name": "智联招聘", "pattern": None},
 }
