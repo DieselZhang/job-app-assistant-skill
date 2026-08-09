@@ -14,7 +14,7 @@
 ```
 
 - **核心路径默认走文本输入**：粘贴 JD 文本即可，不需要浏览器，零账号风险。
-- **附加功能涉及抓取**（打招呼话 / 岗位搜索）：仅在你了解并接受账号风险时按需使用。
+- **附加功能涉及抓取**（打招呼话 / 岗位搜索）：见文末「附加功能说明」。
 
 ## Quickstart
 
@@ -37,39 +37,6 @@ mkdir -p .agents/skills && cp -r skills/* .agents/skills/
 
 > 也可用 `$skill-installer` 安装；或用 AGENTS.md 直接引用技能内容。
 
-**浏览器依赖（仅附加爬取功能需要，见下文）**：BOSS 直聘等反爬站点**只有**使用 `job-greeting` URL 自动抓取、`job-search` 岗位搜索时才需要浏览器 MCP。核心闭环（job-prep / resume-tune / interview-prep / html-print-optimizer）**不需要**，直接粘贴 JD 文本即可。
-
-```bash
-npx playwright@latest install chromium
-nohup npx -y @graphmemory/browser-mcp -p 7777 --profile-dir ~/.bmcp_profiles --stealth > /tmp/bmcp.log 2>&1 &
-# Claude Code:
-claude mcp add browser --transport http -- http://127.0.0.1:7777/mcp
-# Codex: 在 ~/.codex/config.toml 注册同一 browser MCP server 即可
-```
-
-> 添加 MCP 后需重启对应 agent 生效。遇登录墙时用 `--no-headless` 可见模式扫码登录一次即可。
-
-## ⚠️ 账号风险提示（涉及抓取的附加功能）
-
-自动访问招聘平台（如 BOSS 直聘）**可能导致账号被限制或封禁**：平台设有验证码、IP 级风控、限流机制。以下附加功能涉及抓取，使用前请知悉：
-
-- **优先让用户手动浏览或粘贴文本**，而非自动抓取
-- 确需自动抓取时：保持**低频、模拟人类节奏**，遇验证码**立即停止**
-- **请勿对核心投递账号做批量自动访问**；账号异常风险由使用者自行承担
-- 每次自动抓取前，skill 都会弹出**强制确认门**，默认推荐手动粘贴（选项 A），只有明确选择"仍要自动抓取"（选项 B）才会执行
-
-完整规范见 [`skills/job-greeting/references/anti-scraping.md`](skills/job-greeting/references/anti-scraping.md)。
-
-### 反爬兜底：截图 + 文字识别（OCR）
-
-BOSS 直聘的反爬设计非常强（登录墙、IP 级风控、滑块/点选验证码）。如果**持续**无法获取岗位 JD（多次触发验证、被重定向、页面空白等），不要反复重试——改用更稳妥的方式：
-
-1. **截图**：让用户手动打开岗位页面（用自己已登录的浏览器），或对岗位页直接截图
-2. **文字识别（OCR）**：对截图做 OCR 抽取岗位 JD 文字（Claude 可直接读图，或配合 OCR 工具）
-3. 将抽取出的岗位 JD 文字交给核心 skill（它们接受文本输入，不依赖浏览器抓取）
-
-> 原则：**抓不到就换途径，不要硬磕反爬**。截图 + OCR 完全绕开 DOM 抓取，是稳定的兜底方式。
-
 ## 功能
 
 ### 核心功能（求职准备闭环，默认文本输入、零账号风险）
@@ -81,7 +48,7 @@ BOSS 直聘的反爬设计非常强（登录墙、IP 级风控、滑块/点选�
 | `html-print-optimizer` | 生成可打印的 HTML 定制简历 | 简历 + 目标岗位（可选） |
 | `interview-prep` | 生成面试准备材料 | 岗位 JD + 简历 |
 
-### 附加功能（可选，涉及抓取，⚠️ 有账号风险）
+### 附加功能（可选，涉及抓取，⚠️ 有账号风险，见文末说明）
 
 | Skill | 适用场景 | 输入 |
 |---|---|---|
@@ -121,6 +88,37 @@ BOSS 直聘的反爬设计非常强（登录墙、IP 级风控、滑块/点选�
 ## 贡献
 
 欢迎 [提 Issue](https://github.com/DieselZhang/job-app-assistant-skill/issues) 和 [PR](https://github.com/DieselZhang/job-app-assistant-skill/pulls)！路线图：岗位分析、面试模拟演练、多岗位批量匹配等更多 slash command。
+
+## ⚠️ 附加功能说明（涉及抓取，非核心）
+
+> 自动访问招聘平台（如 BOSS 直聘）**可能导致账号被限制或封禁**（验证码 / IP 级风控 / 限流）。以下两个**附加功能**涉及抓取，按需使用：
+>
+> - `job-greeting`（URL 自动抓取）、`job-search`（岗位搜索）仅在**你了解并接受账号风险**时使用
+> - 每次抓取前都会弹出**强制确认门**，默认推荐手动粘贴文本（选项 A），仅明确选择"仍要自动抓取"（选项 B）才执行
+> - 保持**低频、模拟人类节奏**，遇验证码**立即停止**；请勿对核心投递账号做批量自动访问；账号异常风险由使用者自行承担
+> - 完整规范见 [`skills/job-greeting/references/anti-scraping.md`](skills/job-greeting/references/anti-scraping.md)
+
+### 浏览器依赖（仅上述附加抓取功能需要）
+
+```bash
+npx playwright@latest install chromium
+nohup npx -y @graphmemory/browser-mcp -p 7777 --profile-dir ~/.bmcp_profiles --stealth > /tmp/bmcp.log 2>&1 &
+# Claude Code:
+claude mcp add browser --transport http -- http://127.0.0.1:7777/mcp
+# Codex: 在 ~/.codex/config.toml 注册同一 browser MCP server 即可
+```
+
+> 添加 MCP 后需重启对应 agent 生效；遇登录墙时用 `--no-headless` 可见模式扫码登录一次即可。
+
+### 反爬兜底：截图 + 文字识别（OCR）
+
+BOSS 直聘的反爬设计非常强（登录墙、IP 级风控、滑块/点选验证码）。如果**持续**无法获取岗位 JD（多次触发验证、被重定向、页面空白等），不要反复重试——改用更稳妥的方式：
+
+1. **截图**：让用户手动打开岗位页面（用自己已登录的浏览器），或对岗位页直接截图
+2. **文字识别（OCR）**：对截图做 OCR 抽取岗位 JD 文字（Claude 可直接读图，或配合 OCR 工具）
+3. 将抽取出的岗位 JD 文字交给核心 skill（它们接受文本输入，不依赖浏览器抓取）
+
+> 原则：**抓不到就换途径，不要硬磕反爬**。
 
 ## License
 
