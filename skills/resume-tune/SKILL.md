@@ -6,6 +6,7 @@ description: >-
   定制化调整简历。会分析 JD 任职要求、提炼共性关键词、从完整版简历中筛选并强化
   相关项目/技能、重写个人总结、重排技能栈，输出针对该岗位的定制简历 Markdown，
   并做 JD 覆盖率核对质检；可选用 html-print-optimizer 生成美观可打印的 HTML 打印版。
+  属核心闭环一环，可经 job-prep 编排；JD 以文本粘贴为主路径（零风险），链接抓取为附加路径。
 
   典型触发：用 @master-resume.md 针对这个岗位 JD 定制简历 / 针对这些相似岗位
   生成一份通用简历 / 用 resume-tune 按"FDE"关键字定制简历。
@@ -35,7 +36,9 @@ description: >-
 
 ### 步骤 2：获取 JD 内容
 
-- **文本**：直接使用
+> **JD 输入以文本粘贴为主路径（零风险）**；链接抓取为附加路径，仅用户明确选择后执行。
+
+- **文本（推荐）**：直接使用
 - **链接**：复用 `job-greeting` 的浏览器抓取经验——
   - ⚠️ **先过强制确认门**（见 `../job-greeting/references/anti-scraping.md` 的【强制确认门】）：执行前必须获用户**显式同意**，默认推荐用户粘贴 JD 文本
   - browser-mcp（graph-memory）优先，`browser_open` + `browser_snapshot`（显式传 `tab_id`）
@@ -125,7 +128,7 @@ description: >-
   - 需要 → 调用 **`html-print-optimizer`** skill，输入为步骤 5 输出的定制简历 Markdown + 目标岗位方向
   - 产出：A4 打印版 HTML 简历（蓝色主题、模块不跨页、浏览器直接打印 PDF）
 - 若用户只想要 Markdown，跳过此步骤
-- 参考 `html-print-optimizer/SKILL.md` 的排版与分页规范
+- 参考 `../html-print-optimizer/SKILL.md` 的排版与分页规范
 
 ## 定制偏好记忆
 
@@ -153,6 +156,6 @@ description: >-
 ## 参考
 
 - 完整版简历示例：`examples/master-resume.md`
-- 浏览器抓取细节：见 `job-greeting/SKILL.md`
-- 关键字检索模式：见 `job-search/SKILL.md`
-- HTML 打印版生成：见 `html-print-optimizer/SKILL.md`
+- 浏览器抓取细节：见 `../job-greeting/SKILL.md`
+- 关键字检索模式：见 `../job-search/SKILL.md`
+- HTML 打印版生成：见 `../html-print-optimizer/SKILL.md`

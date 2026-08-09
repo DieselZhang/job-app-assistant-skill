@@ -12,7 +12,8 @@
    - 提交信息遵循 Conventional Commits（feat / fix / docs / refactor 等）
 3. **遵守规范**：
    - 示例、文档一律**脱敏**（不使用真实姓名 / 电话 / 邮箱 / 项目数据）
-   - 涉及抓取的 skill 保留**账号风险警示**
+   - 核心 skill（job-prep / resume-tune / interview-prep / html-print-optimizer）默认走 **JD 文本输入**，不依赖抓取
+   - 涉及抓取的 skill 属于**附加功能**，须在 description 中标注"附加功能"，并保留**账号风险警示**与**抓取前强制确认门**
    - 中文为主，跨平台兼容（Claude Code / Codex 通用）
 
 ## 路线图

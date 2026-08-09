@@ -4,7 +4,7 @@ description: >-
   面试准备：根据目标岗位 JD + 候选人简历，生成一份完整的面试准备材料——
   STAR 故事库、技术深度题（含参考要点）、行为面试题、自我介绍（1/3 分钟）
   和反向提问清单。当用户拿到面试通知、或想针对某岗位提前准备面试时使用。
-  可复用简历定制、打招呼话的成果。
+  可复用简历定制、打招呼话的成果；属核心闭环一环，可经 job-prep 编排。
 
   典型触发：帮我准备 XX 岗位的面试 / 针对这份简历生成面试准备材料 /
   把简历项目转成 STAR 故事。
@@ -16,8 +16,9 @@ description: >-
 
 ## 与求职流程其他 skill 的关系
 
+- **入口**：可经 `job-prep` 主编排调用（定制简历 → 面试准备一条命令）
 - 简历来源：完整版 `master-resume.md`，或 `resume-tune` 定制后的简历
-- 岗位 JD：文本粘贴，或链接（抓取遵循 `../job-greeting/references/anti-scraping.md` 的反爬与判定规范）
+- 岗位 JD：**文本粘贴为主**；链接为附加路径（抓取遵循 `../job-greeting/references/anti-scraping.md` 的反爬与判定规范）
 - 简历文本提取：`../job-greeting/scripts/extract_resume.py`
 
 ## 工作流

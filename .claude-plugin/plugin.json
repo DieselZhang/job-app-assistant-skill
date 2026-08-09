@@ -1,7 +1,7 @@
 {
   "name": "job-app-assistant",
   "version": "0.4.0",
-  "description": "求职助手：打招呼话生成、简历定制、岗位搜索、HTML 简历四大能力",
+  "description": "求职助手：核心为按岗位 JD 定制简历、准备面试（job-prep / resume-tune / interview-prep / html-print-optimizer）；打招呼话、岗位搜索为附加功能（涉及抓取，有账号风险）",
   "author": "DieselZhang",
   "repository": "https://github.com/DieselZhang/job-app-assistant-skill",
   "license": "MIT"
