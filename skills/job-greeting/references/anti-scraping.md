@@ -1,4 +1,8 @@
-# 招聘平台访问规范（job-greeting / job-search / resume-tune 共享）
+# 招聘平台访问规范（附加爬取功能共享）
+
+> ⚠️ **适用范围**：本文件只约束**涉及抓取的附加路径**——`job-greeting`（URL 自动抓取）、
+> `job-search`（岗位搜索）、`resume-tune` / `job-prep` / `interview-prep` 的 **JD 链接获取**。
+> **核心求职准备闭环默认走 JD 文本粘贴**（零风险），不依赖浏览器抓取，不受本文件影响。
 
 BOSS 直聘等招聘平台的反爬与风控机制较强（登录墙、IP 级风控、滑块/点选验证码）。
 本文件统一访问与兜底规范，由 `job-greeting`（岗位抓取）、`job-search`（岗位搜索）、

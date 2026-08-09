@@ -2,6 +2,14 @@
 
 本项目的版本变更记录。
 
+## v0.5.0 (2026-08-09)
+
+- **Mission 重构**：确立「岗位 JD → 定制简历 → 面试准备」核心闭环，新增 `job-prep` 主编排入口（一次调用产出定制简历 + HTML 打印版 + 面试准备材料）
+- 核心闭环（job-prep / resume-tune / interview-prep / html-print-optimizer）默认走 JD **文本粘贴**，零账号风险、不依赖浏览器
+- 爬取类功能（`job-greeting` URL 自动抓取、`job-search` 岗位搜索）**降级为附加功能**，description 与文档前置标注账号风险，保留抓取前强制确认门
+- `anti-scraping.md` 重新定位为「附加爬取功能共享规范」，明确核心闭环不受其影响
+- README 重写：功能表分区（核心 / 附加）、Quickstart 去浏览器依赖、账号风险提示前置
+
 ## v0.4.0 (2026-08-04)
 
 - 新增 `interview-prep` 面试准备 skill（STAR 故事库 / 技术深度题 / 行为面试题 / 自我介绍 / 反向提问）
